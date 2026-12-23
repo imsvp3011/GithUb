@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.home {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at bottom,
+    #173b69, #0a1b3a, #030916);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 18%, white 50%, transparent),
+    radial-gradient(2px 2px at 40% 28%, white 50%, transparent),
+    radial-gradient(2px 2px at 80% 42%, white 50%, transparent),
+    radial-gradient(2px 2px at 60% 70%, white 50%, transparent);
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+.moon {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #fff1c9;
+  box-shadow: 0 0 50px #ffe7a6;
+}
+
+h1 {
+  z-index: 2;
+  color: #ffd978;
+  font-size: clamp(3rem, 9vw, 6rem);
+  text-align: center;
+  text-shadow: 0 0 20px #ffc857;
+}
+
+.make-wish {
+  z-index: 3;
+  padding: 15px 35px;
+  border: 1px solid #ffe5a2;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #d6263d, #8d0e28);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.make-wish:hover {
+  transform: scale(1.08);
+}
+
+.santa {
+  position: absolute;
+  top: 18%;
+  left: -200px;
+  font-size: 65px;
+  white-space: nowrap;
+  animation: fly 15s linear infinite;
+}
+
+@keyframes fly {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 400px)); }
+}
+
+.gifts {
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.gift {
+  background: #ffffff15;
+  border: 1px solid #ffffff55;
+  border-radius: 15px;
+  padding: 15px;
+  color: white;
+  cursor: pointer;
+  font-size: 42px;
+  transition: .3s;
+}
+
+.gift:hover {
+  transform: translateY(-10px) rotate(5deg);
+  background: #ffffff35;
+}
+
+.gift small {
+  display: block;
+  font-size: 12px;
+  color: #ffe6aa;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #000d;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.card {
+  background: linear-gradient(145deg, #18335b, #09172f);
+  border: 1px solid gold;
+  padding: 35px;
+  border-radius: 20px;
+  max-width: 420px;
+  text-align: center;
+}
+
+.card h2 {
+  color: gold;
+}
+
+.card p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.close {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: gold;
+  cursor: pointer;
+}
+
+.countdown {
+  display: none;
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  background: #07152f;
+  color: gold;
+  align-items: center;
+  justify-content: center;
+  font-size: 150px;
+  font-weight: bold;
+}
+
+.countdown.show {
+  display: flex;
+}
+
+.red-screen {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #e33b4e, #b20e2a, #79051b);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.red-screen.show {
+  display: flex;
+  animation: appear .6s;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.message {
+  max-width: 850px;
+}
+
+.message h2 {
+  font-size: clamp(35px, 7vw, 70px);
+  color: #fff3d5;
+}
+
+.message p {
+  font-size: clamp(18px, 3vw, 26px);
+  line-height: 1.6;
+}
+
+.walking-santa {
+  font-size: 90px;
+  animation: walk .7s infinite alternate;
+}
+
+@keyframes walk {
+  from { transform: translateX(-10px) rotate(-5deg); }
+  to { transform: translateX(10px) rotate(5deg); }
+}
+
+.signature {
+  color: #ffe2a1;
+  font-weight: bold;
+}
+
+.back {
+  background: transparent;
+  color: white;
+  border: 1px solid gold;
+  padding: 12px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+@media(max-width: 480px) {
+  h1 { font-size: 48px; }
+  .gift { font-size: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+
+<main class="home" id="home">
+
+  <div class="stars"></div>
+  <div class="moon"></div>
+
+  <div class="santa">🎅🛷🎁</div>
+
+  <h1>Merry Christmas</h1>
+
+  <button class="make-wish" id="makeWish">
+    Make a Wish ✨
+  </button>
+
+  <p style="z-index:2;color:#d8e4f7">
+    Touch a gift to receive a wish from Santa 🎅
+  </p>
+
+  <!-- FIVE GIFTS -->
+
+  <div class="gifts">
+
+    <button class="gift"
+      data-wish="May your days be filled with laughter, love, and lovely surprises. Merry Christmas!">
+      🎁<small>Gift 1</small>
+    </button>
+
+    <button class="gift"
+      data-wish="May new opportunities and wonderful adventures find you in the year ahead.">
+      🎄<small>Gift 2</small>
+    </button>
+
+    <button class="gift"
+      data-wish="Wishing you cozy moments, warm hugs, and memories that make your heart sparkle.">
+      🎁<small>Gift 3</small>
+    </button>
+
+    <button class="gift"
+      data-wish="May peace be your gift, hope be your light, and happiness follow you all year long.">
+      🎀<small>Gift 4</small>
+    </button>
+
+    <button class="gift"
+      data-wish="May your biggest dreams take a beautiful step closer. Santa sends you Christmas magic!">
+      🎁<small>Gift 5</small>
+    </button>
+
+  </div>
+</main>
+
+<!-- GIFT WISH POPUP -->
+
+<div class="modal" id="modal">
+  <div class="card">
+    <div style="font-size:60px">🎅🎁</div>
+    <h2>A Wish From Santa</h2>
+    <p id="wishText"></p>
+    <button class="close" id="closeModal">
+      Thank You, Santa ❤️
+    </button>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+
+<div class="countdown" id="countdown">
+  3
+</div>
+
+<!-- FINAL RED PAGE -->
+
+<section class="red-screen" id="redScreen">
+
+  <div class="message">
+
+    <div class="walking-santa">🎅</div>
+
+    <h2>Your wish will be complete soon!</h2>
+
+    <p>
+      Wishing you a warm, joyful Merry Christmas
+      filled with good health, peace, and plenty
+      of reasons to smile.
+    </p>
+
+    <p class="signature">
+      Merry Christmas from Snehal Prajapati and Team ❤️
+    </p>
+
+    <button class="back" id="backHome">
+      Back to Christmas 🎄
+    </button>
+
+  </div>
+</section>
+
+<script>
+
+// OPEN GIFTS
+
+const modal = document.getElementById("modal");
+const wishText = document.getElementById("wishText");
+
+document.querySelectorAll(".gift").forEach(gift => {
+
+  gift.addEventListener("click", () => {
+
+    wishText.textContent = gift.dataset.wish;
+    modal.classList.add("show");
+
+  });
+
+});
+
+// CLOSE GIFT
+
+document.getElementById("closeModal").onclick = () => {
+  modal.classList.remove("show");
+};
+
+modal.addEventListener("click", event => {
+  if(event.target === modal) {
+    modal.classList.remove("show");
+  }
+});
+
+// MAKE A WISH COUNTDOWN
+
+document.getElementById("makeWish").onclick = () => {
+
+  const countdown = document.getElementById("countdown");
+  const redScreen = document.getElementById("redScreen");
+
+  let number = 3;
+
+  countdown.textContent = number;
+  countdown.classList.add("show");
+
+  const timer = setInterval(() => {
+
+    number--;
+
+    if(number > 0) {
+
+      countdown.textContent = number;
+
+    } else {
+
+      clearInterval(timer);
+
+      countdown.classList.remove("show");
+      redScreen.classList.add("show");
+
+    }
+
+  }, 1000);
+
+};
+
+// BACK TO HOME
+
+document.getElementById("backHome").onclick = () => {
+
+  document.getElementById("redScreen")
+    .classList.remove("show");
+
+};
+
+</script>
+
+</body>
+</html>
